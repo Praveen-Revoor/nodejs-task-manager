@@ -1,0 +1,97 @@
+<!doctype html>
+<html>
+
+<head>
+  <title>Task Management</title>
+  <link rel="stylesheet" href="/assetes/welcome.css">
+</head>
+
+<body>
+
+  <section class="box">
+
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:40px">
+      <h2>Task Management</h2>
+      <a href="/logout" class="btn">Logout</a>
+    </div>
+
+    <!-- Add Task Form -->
+    <form action="/addtask" method="post">
+
+      <input type="hidden" name="username" id="username">
+
+      <input type="text" name="task_name" placeholder="Task Name" class="input-field" required>
+
+      <input type="date" name="start_date" class="input-field" required>
+
+      <input type="date" name="end_date" class="input-field" required>
+
+      <input type="text" name="status" placeholder="Enter Status" class="input-field" required>
+
+      <button class="btn">Add Task</button>
+
+    </form>
+
+    <hr>
+
+    <h3>Your Tasks</h3>
+
+    <table border="1" width="100%">
+      <thead>
+        <tr>
+          <th>Task</th>
+          <th>Start Date</th>
+          <th>End Date</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+
+      <tbody id="taskTable"></tbody>
+
+    </table>
+
+  </section>
+
+  <script>
+
+    // Get username from URL
+    const params = new URLSearchParams(window.location.search);
+    const username = params.get("user");
+
+    document.getElementById("username").value = username;
+
+    // Load Tasks
+    fetch("/tasks?user=" + username)
+      .then(res => res.json())
+      .then(data => {
+
+        let html = "";
+
+        data.forEach(task => {
+
+          html += `
+<tr>
+<td>${task.task_name}</td>
+<td>${task.start_date}</td>
+<td>${task.end_date}</td>
+<td>${task.status}</td>
+<td>
+<a href="/deletetask?id=${task.id}&user=${username}">
+Delete
+</a>
+</td>
+</tr>
+`;
+
+        });
+
+        document.getElementById("taskTable").innerHTML = html;
+
+      });
+
+  </script>
+
+</body>
+
+</html>

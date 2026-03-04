@@ -1,0 +1,133 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+
+
+  background: linear-gradient(135deg, #ff9966, #ff5e62, #4776e6);
+  background-size: 300% 300%;
+  animation: gradientBG 8s ease infinite;
+}
+
+
+@keyframes gradientBG {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.box {
+  position: relative;
+  width: 350px;
+  padding: 40px;
+  /* Different gradient inside login block */
+  background: gray;
+  border-radius: 15px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+
+.form h2 {
+  text-align: center;
+  color: #333;
+  margin-bottom: 20px;
+  font-size: 24px;
+}
+
+.input-field {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border: none;
+  border-radius: 8px;
+  outline: none;
+  background: #f3f3f3;
+  color: #333;
+  font-size: 14px;
+}
+
+.input-field::placeholder {
+  color: rgb(187, 172, 172);
+}
+
+.btn {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  margin-top: 15px;
+  border: none;
+  border-radius: 8px;
+  background: #8e54e9;
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s ease;
+  text-align: center;
+  text-decoration: none;
+}
+
+.btn:hover {
+  background: rgb(44, 42, 42);
+}
+
+@media screen and (max-width: 768px) {
+
+  body {
+    padding: 20px;
+  }
+
+  .box {
+    width: 100%;
+    max-width: 350px;
+    padding: 30px;
+  }
+
+  .form h2 {
+    font-size: 22px;
+  }
+
+  .input-field {
+    font-size: 14px;
+    padding: 10px;
+  }
+
+  .btn {
+    font-size: 15px;
+    padding: 10px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+
+  .box {
+    padding: 25px;
+  }
+
+  .form h2 {
+    font-size: 20px;
+  }
+
+  .input-field {
+    font-size: 13px;
+  }
+
+  .btn {
+    font-size: 14px;
+  }
+}

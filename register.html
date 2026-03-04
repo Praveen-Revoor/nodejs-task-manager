@@ -1,0 +1,38 @@
+<!doctype html>
+<html>
+
+<head>
+  <link rel="stylesheet" href="/assetes/register.css" />
+</head>
+
+<body>
+  <section class="box">
+    <div class="form">
+      <h2>Register User</h2>
+
+      <form action="/register" method="post">
+
+        <div class="row">
+          <input type="text" name="first_name" class="input-field" placeholder="First Name" required />
+
+          <input type="text" name="middle_name" class="input-field" placeholder="Middle Name" required />
+        </div>
+
+        <input type="text" name="last_name" class="input-field" placeholder="Last Name" required />
+
+        <input type="text" name="mobile_no" class="input-field" placeholder="Mobile Number" maxlength="10" required
+          oninput="this.value = this.value.replace(/\D/g,'')" />
+
+        <input type="email" name="email" class="input-field" placeholder="Email" pattern=".+@gmail\.com"
+          title="Email must end with @gmail.com" required />
+
+        <input type="password" name="password" class="input-field" placeholder="Password" required />
+
+        <button type="submit" class="btn">REGISTER</button>
+
+      </form>
+    </div>
+  </section>
+</body>
+
+</html>
